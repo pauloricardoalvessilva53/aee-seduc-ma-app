@@ -1,4 +1,4 @@
-name: Build Android APK
+﻿name: Build Android APK
 
 on:
   workflow_dispatch:
@@ -10,7 +10,7 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Baixar código do repositório
+      - name: Baixar cÃ³digo do repositÃ³rio
         uses: actions/checkout@v4
 
       - name: Configurar Node.js
@@ -22,7 +22,7 @@ jobs:
         uses: actions/setup-java@v4
         with:
           distribution: "temurin"
-          java-version: "17"
+          java-version: "21"
 
       - name: Instalar Android SDK Command-Line Tools e pacotes base
         run: |
@@ -45,7 +45,7 @@ jobs:
           echo "$SDK_ROOT/cmdline-tools/latest/bin" >> "$GITHUB_PATH"
           echo "$SDK_ROOT/platform-tools" >> "$GITHUB_PATH"
 
-      - name: Instalar dependências e sincronizar Capacitor
+      - name: Instalar dependÃªncias e sincronizar Capacitor
         run: |
           npm install
           npx cap sync android
