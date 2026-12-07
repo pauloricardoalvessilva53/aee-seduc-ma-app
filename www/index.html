@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Edital Verticalizado • AEE SEDUC-MA (FCC)</title>
+  <style>
+    :root {
+      --bg-creme: #FDFBD4;
+      --surface-card: #FFFDF0;
+      --surface-alt: #F6F1BD;
+      --cor-trufa: #713600;
+      --cor-caramelo: #C05800;
+      --texto-escuro: #38240D;
+      --borda-suave: rgba(113, 54, 0, 0.22);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--bg-creme);
+      color: var(--texto-escuro);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .app-container {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 16px 14px 72px;
+    }
+
+    .header-app {
+      background-color: var(--cor-trufa);
+      color: var(--bg-creme);
+      border-radius: 18px;
+      padding: 18px;
+      margin-bottom: 14px;
+    }
+
+    .header-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .header-app h1 {
+      margin: 0;
+      font-size: 1.25rem;
+      line-height: 1.25;
+    }
+
+    .header-sub {
+      margin: 4px 0 0;
+      font-size: 0.85rem;
+      opacity: 0.92;
+    }
+
+    .badge-prova {
+      background-color: var(--cor-caramelo);
+      color: var(--bg-creme);
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .resumo-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .resumo-box {
+      background: rgba(253, 251, 212, 0.14);
+      border-radius: 12px;
+      padding: 10px;
+      text-align: center;
+    }
+
+    .resumo-box strong {
+      display: block;
+      font-size: 1.15rem;
+    }
+
+    .resumo-box span {
+      font-size: 0.75rem;
+      opacity: 0.92;
+    }
+
+    .progresso-barra {
+      width: 100%;
+      height: 10px;
+      background: rgba(253, 251, 212, 0.25);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 12px;
+    }
+
+    .progresso-fill {
+      height: 100%;
+      background: var(--cor-caramelo);
+      width: 0%;
+      transition: width 0.25s ease;
+    }
+
+    .filtros-card {
+      background-color: var(--surface-card);
+      border: 1px solid var(--borda-suave);
+      border-radius: 16px;
+      padding: 12px;
+      margin-bottom: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .input-busca,
+    .select-filtro,
+    .input-campo {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--borda-suave);
+      background-color: var(--bg-creme);
+      color: var(--texto-escuro);
+      font-size: 0.92rem;
+    }
+
+    .filtros-linha {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .lista-topicos {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .topico-card {
+      background-color: var(--surface-card);
+      border: 1px solid var(--borda-suave);
+      border-left: 5px solid var(--cor-trufa);
+      border-radius: 14px;
+      padding: 14px;
+    }
+
+    .topico-card.status-dominado {
+      border-left-color: #2e6f40;
+    }
+
+    .topico-card.status-revisar {
+      border-left-color: var(--cor-caramelo);
+    }
+
+    .topico-cabecalho {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .disciplina-tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--cor-caramelo);
+      margin-bottom: 4px;
+    }
+
+    .topico-titulo {
+      margin: 0;
+      font-size: 0.98rem;
+      line-height: 1.35;
+    }
+
+    .topico-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+      font-size: 0.8rem;
+    }
+
+    .pill-info {
+      background-color: var(--surface-alt);
+      border: 1px solid var(--borda-suave);
+      padding: 4px 9px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+
+    .btn-acao {
+      background-color: var(--cor-caramelo);
+      color: var(--bg-creme);
+      border: none;
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .btn-acao:hover {
+      background-color: var(--cor-trufa);
+    }
+
+    .btn-secundario {
+      background-color: transparent;
+      color: var(--cor-trufa);
+      border: 1px solid var(--cor-trufa);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .painel-registro {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--borda-suave);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .grid-campos {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .campo-label {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--cor-trufa);
+    }
+
+    .historico-lista {
+      background-color: var(--bg-creme);
+      border: 1px solid var(--borda-suave);
+      border-radius: 10px;
+      padding: 8px 10px;
+      font-size: 0.8rem;
+    }
+
+    .historico-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 0;
+      border-bottom: 1px solid rgba(113, 54, 0, 0.12);
+    }
+
+    .historico-item:last-child {
+      border-bottom: none;
+    }
+
+    .btn-remover {
+      background: none;
+      border: none;
+      color: var(--cor-caramelo);
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+    }
+
+    .acoes-rodape {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 18px;
+      justify-content: flex-end;
+    }
+
+    .vazio {
+      text-align: center;
+      padding: 24px;
+      background-color: var(--surface-card);
+      border-radius: 14px;
+      border: 1px solid var(--borda-suave);
+    }
+
+    @media (max-width: 520px) {
+      .grid-campos,
+      .filtros-linha {
+        grid-template-columns: 1fr;
+      }
+      .header-top {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-container">
+    <header class="header-app">
+      <div class="header-top">
+        <div>
+          <h1>Edital Verticalizado • AEE</h1>
+          <p class="header-sub">Concurso Unificado SEDUC-MA • Banca FCC</p>
+        </div>
+        <span id="badge-prova" class="badge-prova">Prova: 04/04/2027</span>
+      </div>
+
+      <div class="resumo-grid">
+        <div class="resumo-box">
+          <strong id="stat-assuntos">0/0</strong>
+          <span>Assuntos estudados</span>
+        </div>
+        <div class="resumo-box">
+          <strong id="stat-questoes">0</strong>
+          <span>Questões feitas</span>
+        </div>
+        <div class="resumo-box">
+          <strong id="stat-aproveitamento">0%</strong>
+          <span>Aproveitamento</span>
+        </div>
+      </div>
+
+      <div class="progresso-barra" title="Progresso do edital">
+        <div id="barra-progresso" class="progresso-fill"></div>
+      </div>
+    </header>
+
+    <section class="filtros-card">
+      <input
+        id="input-busca"
+        type="text"
+        class="input-busca"
+        placeholder="Buscar assunto, lei ou disciplina (ex.: LBI, TEA, Crase, DUA)..."
+      />
+      <div class="filtros-linha">
+        <select id="filtro-bloco" class="select-filtro">
+          <option value="TODOS">Todos os Blocos</option>
+          <option value="Conhecimentos Gerais">Conhecimentos Gerais (Peso 1)</option>
+          <option value="Específicos AEE (Peso 2)">Específicos AEE (Peso 2)</option>
+        </select>
+
+        <select id="filtro-status" class="select-filtro">
+          <option value="TODOS">Todos os Status</option>
+          <option value="nao_iniciado">Não iniciado</option>
+          <option value="em_estudo">Em estudo</option>
+          <option value="revisar">Precisa revisar</option>
+          <option value="dominado">Dominado</option>
+        </select>
+      </div>
+    </section>
+
+    <main id="lista-topicos" class="lista-topicos"></main>
+
+    <div class="acoes-rodape">
+      <button id="btn-exportar" type="button" class="btn-secundario">
+        Exportar backup (.json)
+      </button>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'aee_seduc_ma_fcc_html_v1';
+
+    const EDITAL_VERTICALIZADO_AEE = [
+      // CONHECIMENTOS GERAIS (PESO 1)
+      { id: 'cg-pt-1', bloco: 'Conhecimentos Gerais', disciplina: 'Língua Portuguesa', assunto: 'Compreensão e interpretação de textos de gêneros variados' },
+      { id: 'cg-pt-2', bloco: 'Conhecimentos Gerais', disciplina: 'Língua Portuguesa', assunto: 'Ortografia oficial, acentuação gráfica e emprego do sinal indicativo de crase' },
+      { id: 'cg-pt-3', bloco: 'Conhecimentos Gerais', disciplina: 'Língua Portuguesa', assunto: 'Classes de palavras, flexão nominal e verbal, emprego de tempos e modos verbais' },
+      { id: 'cg-pt-4', bloco: 'Conhecimentos Gerais', disciplina: 'Língua Portuguesa', assunto: 'Sintaxe da oração e do período: coordenação, subordinação e pontuação' },
+      { id: 'cg-pt-5', bloco: 'Conhecimentos Gerais', disciplina: 'Língua Portuguesa', assunto: 'Concordância verbal e nominal; regência verbal e nominal' },
+      { id: 'cg-pt-6', bloco: 'Conhecimentos Gerais', disciplina: 'Língua Portuguesa', assunto: 'Coesão, coerência textual e reescritura de frases (estilo FCC)' },
+
+      { id: 'cg-rl-1', bloco: 'Conhecimentos Gerais', disciplina: 'Raciocínio Lógico e Matemática', assunto: 'Estruturas lógicas, lógica de argumentação e diagramas lógicos' },
+      { id: 'cg-rl-2', bloco: 'Conhecimentos Gerais', disciplina: 'Raciocínio Lógico e Matemática', assunto: 'Porcentagem, razão, proporção e regra de três simples e composta' },
+      { id: 'cg-rl-3', bloco: 'Conhecimentos Gerais', disciplina: 'Raciocínio Lógico e Matemática', assunto: 'Análise combinatória básica, probabilidade e estatística (média, mediana, gráficos)' },
+
+      { id: 'cg-ma-1', bloco: 'Conhecimentos Gerais', disciplina: 'História e Geografia do Maranhão', assunto: 'Formação histórica, econômica e sociocultural do Maranhão' },
+      { id: 'cg-ma-2', bloco: 'Conhecimentos Gerais', disciplina: 'História e Geografia do Maranhão', assunto: 'Aspectos físicos, regionais, ambientais e demográficos do estado do Maranhão' },
+
+      { id: 'cg-inf-1', bloco: 'Conhecimentos Gerais', disciplina: 'Noções de Informática', assunto: 'Sistemas operacionais, editores de texto/planilhas, navegadores e ferramentas educacionais' },
+      { id: 'cg-inf-2', bloco: 'Conhecimentos Gerais', disciplina: 'Noções de Informática', assunto: 'Segurança da informação, backup, armazenamento em nuvem e acessibilidade digital' },
+
+      // ESPECÍFICOS AEE (PESO 2)
+      { id: 'ce-leg-1', bloco: 'Específicos AEE (Peso 2)', disciplina: 'Legislação e Políticas de Inclusão', assunto: 'Constituição Federal de 1988 (Arts. 205 a 214) e LDB (Lei nº 9.394/1996 — Educação Especial)' },
+      { id: 'ce-leg-2', bloco: 'Específicos AEE (Peso 2)', disciplina: 'Legislação e Políticas de Inclusão', assunto: 'Lei Brasileira de Inclusão — Estatuto da Pessoa com Deficiência (Lei nº 13.146/2015)' },
+      { id: 'ce-leg-3', bloco: 'Específicos AEE (Peso 2)', disciplina: 'Legislação e Políticas de Inclusão', assunto: 'Política Nacional de Educação Especial na Perspectiva da Educação Inclusiva (2008)' },
+      { id: 'ce-leg-4', bloco: 'Específicos AEE (Peso 2)', disciplina: 'Legislação e Políticas de Inclusão', assunto: 'Decreto nº 7.611/2011 (Educação Especial e Atendimento Educacional Especializado)' },
+      { id: 'ce-leg-5', bloco: 'Específicos AEE (Peso 2)', disciplina: 'Legislação e Políticas de Inclusão', assunto: 'Resolução CNE/CEB nº 04/2009 (Diretrizes Operacionais para o AEE na Educação Básica)' },
+      { id: 'ce-leg-6', bloco: 'Específicos AEE (Peso 2)', disciplina: 'Legislação e Políticas de Inclusão', assunto: 'Lei nº 12.764/2012 (Política Nacional de Proteção dos Direitos da Pessoa com TEA)' },
+      { id: 'ce-leg-7', bloco: 'Específicos AEE (Peso 2)', disciplina: 'Legislação e Políticas de Inclusão', assunto: 'Convenção sobre os Direitos das Pessoas com Deficiência (Decreto nº 6.949/2009)' },
+
+      { id: 'ce-aee-1', bloco: 'Específicos AEE (Peso 2)', disciplina: 'Fundamentos e Práticas do AEE', assunto: 'Concepção, objetivos, organização e funcionamento das Salas de Recursos Multifuncionais (SRM)' },
+      { id: 'ce-aee-2', bloco: 'Específicos AEE (Peso 2)', disciplina: 'Fundamentos e Práticas do AEE', assunto: 'Estudo de Caso e elaboração do Plano de Atendimento Educacional Especializado (Plano de AEE)' },
+      { id: 'ce-aee-3', bloco: 'Específicos AEE (Peso 2)', disciplina: 'Fundamentos e Práticas do AEE', assunto: 'Articulação entre professor do AEE, professor da sala comum, gestão escolar e família' },
+      { id: 'ce-aee-4', bloco: 'Específicos AEE (Peso 2)', disciplina: 'Fundamentos e Práticas do AEE', assunto: 'Desenho Universal para a Aprendizagem (DUA) e flexibilização/acessibilidade curricular' },
+
+      { id: 'ce-pub-1', bloco: 'Específicos AEE (Peso 2)', disciplina: 'Público-Alvo e Recursos de Acessibilidade', assunto: 'Deficiência Intelectual: características, barreiras e estratégias pedagógicas no AEE' },
+      { id: 'ce-pub-2', bloco: 'Específicos AEE (Peso 2)', disciplina: 'Público-Alvo e Recursos de Acessibilidade', assunto: 'Transtorno do Espectro Autista (TEA): comunicação, rotina estruturada e mediação escolar' },
+      { id: 'ce-pub-3', bloco: 'Específicos AEE (Peso 2)', disciplina: 'Público-Alvo e Recursos de Acessibilidade', assunto: 'Deficiência Visual (cegueira e baixa visão): Sistema Braille, Soroban, orientação e mobilidade' },
+      { id: 'ce-pub-4', bloco: 'Específicos AEE (Peso 2)', disciplina: 'Público-Alvo e Recursos de Acessibilidade', assunto: 'Surdez e Deficiência Auditiva: Libras, educação bilíngue e recursos visuais' },
+      { id: 'ce-pub-5', bloco: 'Específicos AEE (Peso 2)', disciplina: 'Público-Alvo e Recursos de Acessibilidade', assunto: 'Deficiência Física e Deficiência Múltipla: Tecnologia Assistiva e Comunicação Aumentativa e Alternativa (CAA)' },
+      { id: 'ce-pub-6', bloco: 'Específicos AEE (Peso 2)', disciplina: 'Público-Alvo e Recursos de Acessibilidade', assunto: 'Altas Habilidades / Superdotação: identificação, enriquecimento curricular e suplementação' }
+    ];
+
+    let registros = {};
+    let topicoAbertoId = null;
+
+    function carregarRegistros() {
+      try {
+        const salvo = localStorage.getItem(STORAGE_KEY);
+        registros = salvo ? JSON.parse(salvo) : {};
+      } catch {
+        registros = {};
+      }
+    }
+
+    function salvarRegistros() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(registros));
+    }
+
+    function agoraDataHoraLocal() {
+      const agora = new Date();
+      const offset = agora.getTimezoneOffset();
+      const local = new Date(agora.getTime() - offset * 60000);
+      return local.toISOString().slice(0, 16);
+    }
+
+    function formatarDataHoraBR(isoString) {
+      if (!isoString || !isoString.includes('T')) return isoString || '';
+      const [data, hora] = isoString.split('T');
+      const [ano, mes, dia] = data.split('-');
+      return `${dia}/${mes}/${ano} às ${hora}`;
+    }
+
+    function escapeHTML(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function atualizarContagemProva() {
+      const hoje = new Date();
+      const prova = new Date('2027-04-04T08:00:00');
+      const dias = Math.max(0, Math.ceil((prova - hoje) / (1000 * 60 * 60 * 24)));
+      document.getElementById('badge-prova').textContent = `Faltam ${dias} dias`;
+    }
+
+    function atualizarResumo() {
+      let totalQuestoes = 0;
+      let totalAcertos = 0;
+      let assuntosEstudados = 0;
+
+      EDITAL_VERTICALIZADO_AEE.forEach((item) => {
+        const reg = registros[item.id];
+        if (reg && Array.isArray(reg.sessoes) && reg.sessoes.length > 0) {
+          assuntosEstudados += 1;
+          reg.sessoes.forEach((s) => {
+            totalQuestoes += Number(s.questoes || 0);
+            totalAcertos += Number(s.acertos || 0);
+          });
+        }
+      });
+
+      const pct = Math.round((assuntosEstudados / EDITAL_VERTICALIZADO_AEE.length) * 100);
+      const aproveitamento = totalQuestoes > 0 ? `${Math.round((totalAcertos / totalQuestoes) * 100)}%` : '0%';
+
+      document.getElementById('stat-assuntos').textContent = `${assuntosEstudados}/${EDITAL_VERTICALIZADO_AEE.length}`;
+      document.getElementById('stat-questoes').textContent = totalQuestoes;
+      document.getElementById('stat-aproveitamento').textContent = aproveitamento;
+      document.getElementById('barra-progresso').style.width = `${pct}%`;
+    }
+
+    function renderizar() {
+      atualizarResumo();
+
+      const busca = document.getElementById('input-busca').value.trim().toLowerCase();
+      const bloco = document.getElementById('filtro-bloco').value;
+      const status = document.getElementById('filtro-status').value;
+      const container = document.getElementById('lista-topicos');
+
+      const filtrados = EDITAL_VERTICALIZADO_AEE.filter((item) => {
+        const reg = registros[item.id] || { status: 'nao_iniciado', sessoes: [] };
+        const bateBusca =
+          item.assunto.toLowerCase().includes(busca) ||
+          item.disciplina.toLowerCase().includes(busca);
+        const bateBloco = bloco === 'TODOS' || item.bloco === bloco;
+        const bateStatus = status === 'TODOS' || reg.status === status;
+        return bateBusca && bateBloco && bateStatus;
+      });
+
+      if (filtrados.length === 0) {
+        container.innerHTML = `<div class="vazio">Nenhum tópico encontrado com esses filtros.</div>`;
+        return;
+      }
+
+      container.innerHTML = filtrados
+        .map((item) => {
+          const reg = registros[item.id] || { status: 'nao_iniciado', sessoes: [] };
+          const sessoes = Array.isArray(reg.sessoes) ? reg.sessoes : [];
+          const totalQ = sessoes.reduce((acc, s) => acc + Number(s.questoes || 0), 0);
+          const totalC = sessoes.reduce((acc, s) => acc + Number(s.acertos || 0), 0);
+          const ultimo = sessoes[0]?.dataHora;
+          const aberto = topicoAbertoId === item.id;
+
+          const historicoHTML = sessoes.length
+            ? `<div class="historico-lista">
+                <strong>Histórico de registros:</strong>
+                ${sessoes
+                  .map(
+                    (s) => `
+                  <div class="historico-item">
+                    <div>
+                      <div><strong>${escapeHTML(formatarDataHoraBR(s.dataHora))}</strong> — ${Number(s.questoes || 0)} questões (${Number(s.acertos || 0)} acertos)</div>
+                      ${s.observacao ? `<div>Obs.: ${escapeHTML(s.observacao)}</div>` : ''}
+                    </div>
+                    <button type="button" class="btn-remover" onclick="removerSessao('${item.id}', ${s.id})" title="Excluir registro">✕</button>
+                  </div>
+                `
+                  )
+                  .join('')}
+              </div>`
+            : '';
+
+          const painelHTML = aberto
+            ? `<div class="painel-registro">
+                <label class="campo-label">
+                  Status do tópico
+                  <select class="input-campo" onchange="alterarStatus('${item.id}', this.value)">
+                    <option value="nao_iniciado" ${reg.status === 'nao_iniciado' ? 'selected' : ''}>Não iniciado</option>
+                    <option value="em_estudo" ${reg.status === 'em_estudo' ? 'selected' : ''}>Em estudo</option>
+                    <option value="revisar" ${reg.status === 'revisar' ? 'selected' : ''}>Precisa revisar</option>
+                    <option value="dominado" ${reg.status === 'dominado' ? 'selected' : ''}>Dominado</option>
+                  </select>
+                </label>
+
+                <label class="campo-label">
+                  Dia e hora do estudo
+                  <input id="dh-${item.id}" type="datetime-local" class="input-campo" value="${agoraDataHoraLocal()}" />
+                </label>
+
+                <div class="grid-campos">
+                  <label class="campo-label">
+                    Nº de questões feitas
+                    <input id="q-${item.id}" type="number" min="0" placeholder="Ex.: 15" class="input-campo" />
+                  </label>
+                  <label class="campo-label">
+                    Nº de acertos (opcional)
+                    <input id="c-${item.id}" type="number" min="0" placeholder="Ex.: 12" class="input-campo" />
+                  </label>
+                </div>
+
+                <label class="campo-label">
+                  Observação / ponto de revisão (opcional)
+                  <input id="obs-${item.id}" type="text" placeholder="Ex.: Revisar diferença entre LBI e Decreto 7.611" class="input-campo" />
+                </label>
+
+                <button type="button" class="btn-acao" onclick="salvarSessao('${item.id}')">
+                  Salvar dia, hora e questões
+                </button>
+
+                ${historicoHTML}
+              </div>`
+            : '';
+
+          return `
+            <article class="topico-card status-${reg.status}">
+              <div class="topico-cabecalho">
+                <div>
+                  <span class="disciplina-tag">${escapeHTML(item.bloco)} • ${escapeHTML(item.disciplina)}</span>
+                  <h2 class="topico-titulo">${escapeHTML(item.assunto)}</h2>
+                </div>
+                <button type="button" class="btn-acao" onclick="alternarPainel('${item.id}')">
+                  ${aberto ? 'Fechar' : '+ Registrar'}
+                </button>
+              </div>
+
+              <div class="topico-meta">
+                <span class="pill-info">Questões: ${totalQ}${totalQ > 0 ? ` (${totalC} acertos)` : ''}</span>
+                <span class="pill-info">Registros: ${sessoes.length}</span>
+                ${ultimo ? `<span class="pill-info">Último: ${escapeHTML(formatarDataHoraBR(ultimo))}</span>` : ''}
+              </div>
+
+              ${painelHTML}
+            </article>
+          `;
+        })
+        .join('');
+    }
+
+    window.alternarPainel = function (id) {
+      topicoAbertoId = topicoAbertoId === id ? null : id;
+      renderizar();
+    };
+
+    window.alterarStatus = function (id, novoStatus) {
+      const atual = registros[id] || { status: 'nao_iniciado', sessoes: [] };
+      registros[id] = { ...atual, status: novoStatus };
+      salvarRegistros();
+      renderizar();
+    };
+
+    window.salvarSessao = function (id) {
+      const dhInput = document.getElementById(`dh-${id}`);
+      const qInput = document.getElementById(`q-${id}`);
+      const cInput = document.getElementById(`c-${id}`);
+      const obsInput = document.getElementById(`obs-${id}`);
+
+      const q = Math.max(0, parseInt(qInput?.value || '0', 10));
+      const c = Math.min(q, Math.max(0, parseInt(cInput?.value || '0', 10)));
+      const dataHora = dhInput?.value || agoraDataHoraLocal();
+      const observacao = (obsInput?.value || '').trim();
+
+      const atual = registros[id] || { status: 'em_estudo', sessoes: [] };
+      const novoStatus = atual.status === 'nao_iniciado' ? 'em_estudo' : atual.status;
+
+      registros[id] = {
+        ...atual,
+        status: novoStatus,
+        sessoes: [
+          {
+            id: Date.now(),
+            dataHora,
+            questoes: q,
+            acertos: c,
+            observacao
+          },
+          ...(atual.sessoes || [])
+        ]
+      };
+
+      salvarRegistros();
+      renderizar();
+    };
+
+    window.removerSessao = function (topicoId, sessaoId) {
+      const atual = registros[topicoId];
+      if (!atual) return;
+      registros[topicoId] = {
+        ...atual,
+        sessoes: (atual.sessoes || []).filter((s) => s.id !== sessaoId)
+      };
+      salvarRegistros();
+      renderizar();
+    };
+
+    document.getElementById('input-busca').addEventListener('input', renderizar);
+    document.getElementById('filtro-bloco').addEventListener('change', renderizar);
+    document.getElementById('filtro-status').addEventListener('change', renderizar);
+
+    document.getElementById('btn-exportar').addEventListener('click', () => {
+      const blob = new Blob([JSON.stringify(registros, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'backup-aee-seduc-ma-fcc.json';
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    carregarRegistros();
+    atualizarContagemProva();
+    renderizar();
+  </script>
+</body>
+</html>
